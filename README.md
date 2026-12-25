@@ -12,13 +12,13 @@ stays yours; clear its name to hand it back.
 ## Install
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/Ziy1-Tan/rex-auto-title/main/install.sh | sh
+curl -fsSL https://raw.githubusercontent.com/ziyics/rex-auto-title/main/install.sh | sh
 ```
 
 ## Uninstall
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/Ziy1-Tan/rex-auto-title/main/uninstall.sh | sh
+curl -fsSL https://raw.githubusercontent.com/ziyics/rex-auto-title/main/uninstall.sh | sh
 ```
 
 ## Credits

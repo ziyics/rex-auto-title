@@ -6,7 +6,7 @@
 [ -n "${HOME:-}" ] && [ -d "$HOME" ] || { echo "install.sh: HOME is not set to a folder" >&2; exit 1; }
 here=""
 [ -f "$0" ] && [ "$(basename "$0")" = install.sh ] && here=$(cd "$(dirname "$0")" && pwd)
-source_url=${REX_AUTO_TITLE_URL:-https://raw.githubusercontent.com/Ziy1-Tan/rex-auto-title/main/auto_title.lua}
+source_url=${REX_AUTO_TITLE_URL:-https://raw.githubusercontent.com/ziyics/rex-auto-title/main/auto_title.lua}
 os=$(uname -s)
 service=1
 for arg in "$@"; do
@@ -63,7 +63,7 @@ fi
 xml() { printf '%s' "$1" | sed -e 's/&/\&amp;/g' -e 's/</\&lt;/g' -e 's/>/\&gt;/g'; }
 
 if [ "$os" = Darwin ]; then
-  label=io.github.ziy1-tan.rex-auto-title
+  label=io.github.ziyics.rex-auto-title
   plist="$HOME/Library/LaunchAgents/$label.plist"
   mkdir -p "$HOME/Library/LaunchAgents" "$(dirname "$log")"
   # Wait until the Rex server answers, so launchd doesn't hold the service
@@ -94,6 +94,10 @@ if [ "$os" = Darwin ]; then
 </dict>
 </plist>
 EOF
+  # Retire the agent installed under the old username, or two would run.
+  old=io.github.ziy1-tan.rex-auto-title
+  launchctl bootout "gui/$(id -u)/$old" 2>/dev/null || true
+  rm -f "$HOME/Library/LaunchAgents/$old.plist"
   launchctl bootout "gui/$(id -u)/$label" 2>/dev/null || true
   i=0
   until launchctl bootstrap "gui/$(id -u)" "$plist" 2>/dev/null; do
