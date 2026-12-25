@@ -1,13 +1,15 @@
+#!/bin/sh
 # Remove rex-auto-title: stop its login service and delete the script, state,
 # and launch agent or systemd unit.
-set -eu
 set -eu
 
 if [ "$(uname -s)" = Darwin ]; then
   data="$HOME/Library/Application Support/rex-auto-title"
-  label=io.github.ziy1-tan.rex-auto-title
-  launchctl bootout "gui/$(id -u)/$label" 2>/dev/null || true
-  rm -f "$HOME/Library/LaunchAgents/$label.plist"
+  # The second label is the one installed under the old username.
+  for label in io.github.ziyics.rex-auto-title io.github.ziy1-tan.rex-auto-title; do
+    launchctl bootout "gui/$(id -u)/$label" 2>/dev/null || true
+    rm -f "$HOME/Library/LaunchAgents/$label.plist"
+  done
 else
   data="${XDG_DATA_HOME:-$HOME/.local/share}/rex-auto-title"
   if command -v systemctl >/dev/null 2>&1; then
